@@ -1,0 +1,688 @@
+using System;
+using System.Collections.Generic;
+
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using static ChessPiece;
+
+public class ChessBoard : MonoBehaviour
+{
+
+    [SerializeField] private Grid MyGrid;
+    public float PieceMoveTime = 0.2f;
+    public float radius = 1.0f;
+    public int GridSize = 8;
+    public GameObject GameBoard;
+    public TextMeshProUGUI text;
+
+    public ChessPiece SelectedPiece;
+    public ChessPiece[] SquareLookup;
+    public List<ChessPiece> Pieces;
+
+
+    public Vector2Int EnPassantSquare = Vector2Int.one * -1;
+    public ChessPiece ChessPiecePrefab;
+
+    public static Action OnBoardDimensionsChanged = () => { };
+    public static Action OnPieceMoved = () => { };
+
+
+
+
+
+    public string CellName = "";
+    public bool WhiteQueenCastle = true;
+    public bool WhiteKingCastle = true;
+    public bool BlackQueenCastle = true;
+    public bool BlackKingCastle = true;
+    [System.Serializable]
+    public struct SquareControlInfo
+    {
+        public int DefenceCountWhite;
+        public int DefenceCountBlack;
+
+        public void IncrementCounter(bool iswhite)
+        {
+            if (iswhite)
+            {
+                DefenceCountWhite++;
+            }
+            else
+            {
+                DefenceCountBlack++;
+            }
+        }
+
+
+    }
+
+    public SquareControlInfo[] SquareControlLookup;
+
+    public void RepopulateControlLookup()
+    {
+
+        Pieces = new List<ChessPiece>(GameObject.FindObjectsByType<ChessPiece>(FindObjectsSortMode.None));
+        SquareControlLookup = new SquareControlInfo[GridSize * GridSize];
+
+        Debug.Log(SquareControlLookup[0]);
+
+
+        foreach (ChessPiece p in Pieces)
+        {
+            if (p == null)
+            {
+                continue;
+            }
+
+            p.GetMoves();
+
+
+            foreach (ChessMove move in p.Moves)
+            {
+                ChessMove.MoveTypes t = move.Type;
+
+
+
+                if (!(t == ChessMove.MoveTypes.Standard || t == ChessMove.MoveTypes.CaptureOnly))
+                {
+                    continue ;
+                }
+
+
+
+
+                int arrayPos = GetArrayPosition(move);
+
+                Debug.Log(arrayPos);
+
+
+                SquareControlInfo info = SquareControlLookup[arrayPos];
+
+
+                Debug.Log(info);
+
+
+                bool iw = p.IsWhite;
+
+           
+
+
+                info.IncrementCounter(iw);
+
+                SquareControlLookup[arrayPos] = info;
+
+
+
+            }
+        }
+    }
+
+
+
+    public bool IsSafeKingMove(Vector2Int pos, bool isWhite)
+    {
+
+        int posIndex = GetArrayPosition(pos);
+
+        if (!SquareControlLookup.IsValueInRange(posIndex))
+        {
+            return false;
+        }
+
+        if (isWhite)
+        {
+            if (SquareControlLookup[posIndex].DefenceCountBlack > 0)
+            {
+                return false;
+            }
+        }
+        else
+        {
+            if (SquareControlLookup[posIndex].DefenceCountWhite > 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
+
+    }
+
+
+
+    public bool CanCastleSide(bool iswhite,bool kingside)
+    {
+        if (!kingside && ((WhiteQueenCastle && iswhite) || (BlackQueenCastle && !iswhite)))
+        {
+            return true;
+        }
+
+        if (kingside && ((WhiteKingCastle && iswhite) || (BlackKingCastle && !iswhite)))
+        {
+            return true;
+        }
+
+        return false;
+
+    }
+
+    public bool IsCellSafe()
+    {
+        return false;
+    }
+    
+
+    public void ForfeitCastle()
+    {
+            WhiteQueenCastle = false;
+            WhiteKingCastle = false;
+            BlackQueenCastle = false;
+            BlackKingCastle = false;
+    }
+
+
+    public void ForfeitCastle(bool isWhite)
+    {
+        if (isWhite)
+        {
+            WhiteQueenCastle = false;
+            WhiteKingCastle = false;
+        }
+        else
+        {
+            BlackQueenCastle = false;
+            BlackKingCastle = false;
+        }
+
+    }
+
+
+    public void ForfeitCastle(bool isWhite, Vector2Int pos)
+    {
+        
+
+        if (isWhite)
+        {
+            if (pos.y == 0)
+            {
+                if (pos.x > (float)GridSize / 2f)
+                {
+                    WhiteKingCastle = false;
+                }
+                else
+                {
+                    WhiteQueenCastle = false;
+
+                }
+            }
+        }
+        else
+        {
+            if (pos.y == GridSize - 1)
+            {
+                if (pos.x > (float)GridSize / 2f)
+                {
+                    BlackKingCastle = false;
+                }
+                else
+                {
+                    BlackQueenCastle = false;
+
+                }
+            }
+        }
+
+
+
+    }
+
+
+
+    public static string ToBase26(int number)
+    {
+        if (number == 0)
+        {
+            return "a";
+        }
+
+        string result = "";
+
+        if (number < 0) 
+        {
+            number *= -1;
+            result += -1;
+        }
+
+
+
+        while (number > 0)
+        {
+            int remainder = number % 26;
+            result += (char)('a' + remainder);
+            number /= 26;
+        }
+
+        return result;
+    }
+
+    public string GetSquareNameCell(Vector2Int pos)
+    {
+        string output = ToBase26(pos.x);
+
+        output += pos.y + 1;
+
+        return output;
+    }
+
+
+
+
+
+
+    [ContextMenu("test")]
+    public void test()
+    {
+        PlacePiece(new Vector2Int(4, 4), PieceTypes.Queen, true);
+    }
+    public void PlacePiece(Vector2Int pos, ChessPiece.PieceTypes type, bool isWhite)
+    {
+
+
+        GameObject newPieceGameobject = GameObject.Instantiate(ChessPiecePrefab.gameObject, MyGrid.transform);
+        ChessPiece p = newPieceGameobject.GetComponent<ChessPiece>();
+
+        p.CellPosition = pos;
+        p.PieceType = type;
+        p.IsWhite = isWhite;
+        newPieceGameobject.SetActive(true);
+
+
+        UpdatePiecePosition(pos, p);
+
+        p.Init();
+
+
+
+
+    }
+
+
+    public bool EnPassantAvailable()
+    {
+        return IsCellInBounds(EnPassantSquare);
+
+    }
+
+
+
+    int GetArrayPosition(Vector2Int pos)
+    {
+        return pos.x * GridSize + pos.y ;
+    }
+
+    public void RemovePiece(Vector2Int pos)
+    {
+
+        Debug.Log("rem");
+        if (TryGetPieceAtCell(pos, out ChessPiece oldp))
+        {
+            GameObject.Destroy(oldp.gameObject);
+        }
+
+
+
+    }
+
+    public void UpdatePiecePosition(Vector2Int newPos, ChessPiece p, bool takeOnMove = true)
+    {
+
+        if (takeOnMove)
+        {
+            if (TryGetPieceAtCell(newPos, out ChessPiece oldp))
+            {
+                if (oldp.PieceType == PieceTypes.Rook)
+                {
+                    ForfeitCastle(oldp.IsWhite, newPos);
+                }
+
+
+                GameObject.Destroy(oldp.gameObject);
+
+
+            }
+        }
+     
+
+        int indexCurrent = GetArrayPosition(p.CellPosition);
+
+        
+
+
+        SquareLookup[indexCurrent] = null;
+        SquareLookup[GetArrayPosition(newPos)] = p;
+
+        p.CellPosition = newPos;
+
+    }
+
+
+    public bool TryGetPieceAtIndex(int index, out ChessPiece p)
+    {
+        p = null;
+
+        if (SquareLookup == null)
+        {
+            Debug.Log("Pieces is null");
+            return false;
+        }
+
+        if (!SquareLookup.IsValueInRange(index))
+        {
+            return false;
+        }
+
+        p = SquareLookup[index];
+
+
+        if (index >= SquareLookup.Length)
+        {
+            Debug.Log("OOB");
+            return false;
+        }
+
+        if (p != null)
+        {
+            return true;
+        }
+        else
+        {
+
+            return false;
+        }
+    }
+
+    public bool TryGetPieceAtCell(Vector2Int pos, out ChessPiece p)
+    {
+        int ptr = GetArrayPosition(pos);
+
+        return TryGetPieceAtIndex(ptr, out p);
+
+    }
+    [ContextMenu("Clear")]
+    public void ClearBoard()
+    {
+        for (int i = 0; i < SquareLookup.Length; i++)
+        {
+            if (SquareLookup[i] != null)
+            {
+                GameObject.DestroyImmediate(SquareLookup[i].gameObject);
+            }
+        }
+
+        ResizeBoard();
+    }
+
+
+    [ContextMenu("Resize")]
+    public void ResizeBoard()
+    {
+        SquareLookup = new ChessPiece[GridSize * GridSize];
+
+        Debug.Log(GridSize);
+
+        ChessPiece[] temp = FindObjectsByType<ChessPiece>(FindObjectsSortMode.None);
+
+        MyGrid.cellSize = Vector3.one * (1f / ((float)GridSize));
+
+        for (int i = 0; i < temp.Length; i++)
+        {
+           
+            int pieceArrayIndex = GetArrayPosition(temp[i].CellPosition);
+
+            if(pieceArrayIndex >= SquareLookup.Length)
+            {
+                GameObject.DestroyImmediate(temp[i].gameObject);
+                continue;
+                
+            }
+
+            SquareLookup[pieceArrayIndex] = temp[i];
+
+            temp[i].Init();
+
+        }
+
+        OnBoardDimensionsChanged.Invoke();
+
+    }
+
+
+    private void OnValidate()
+    {
+        //ResizeBoard();
+    }
+
+    public void BoardDragged(PointerEventData eventData)
+    {
+        if(!SelectedPiece)
+        {
+            return;
+        }
+
+        if (SelectedPiece.IsSelected)
+        {
+            SelectedPiece.CancelAnimation();
+            Vector3 newpos = Camera.main.ScreenToWorldPoint(eventData.position);
+            newpos.z = 10;
+            SelectedPiece.transform.position = newpos;
+        }
+    }
+
+    public void BoardReleased(PointerEventData eventData)
+    {
+        Vector2Int cellPos = (Vector2Int)WorldToCell(Camera.main.ScreenToWorldPoint(eventData.position));
+        if (SelectedPiece && SelectedPiece.IsSelected)
+        {
+            SelectedPiece.TryMove(cellPos);
+        }
+    }
+
+
+    public void BoardClicked(PointerEventData eventData)
+    {
+       // Debug.Log("Clicked");
+
+        Vector2Int cellPos = (Vector2Int)WorldToCell(Camera.main.ScreenToWorldPoint(eventData.position));
+
+        if (SelectedPiece && SelectedPiece.IsSelected)
+        {
+            if (SelectedPiece.TryMove(cellPos))
+            {
+                SelectedPiece.DeSelectPiece();
+
+            }
+            else
+            {
+                if (TryGetPieceAtCell(cellPos, out ChessPiece p))
+                {
+                    SelectedPiece = p;
+                    p.SelectPiece();
+                }
+            }
+
+
+
+
+            if (SelectedPiece.CellPosition != cellPos)
+            {
+                SelectedPiece.DeSelectPiece();
+
+
+            }
+
+
+
+
+        }
+        else
+        {
+            if (TryGetPieceAtCell(cellPos, out ChessPiece p))
+            {
+                SelectedPiece = p;
+                p.SelectPiece();
+            }
+          
+        }
+    }
+
+
+    public static ChessBoard Instance { get; private set; }
+    private void OnEnable()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+
+        }
+
+        ResizeBoard(); 
+    }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject); 
+
+            return;
+        }
+
+        Instance = this;
+
+        ResizeBoard();
+
+        DontDestroyOnLoad(gameObject);
+    }
+
+    public Vector3Int WorldToCell(Vector3 pos) => MyGrid.WorldToCell(pos);
+    public Vector2 GetCenterOfSquareCell(Vector2Int position)
+    {
+        return MyGrid.GetCellCenterWorld((Vector3Int)position);
+    }
+
+    public Vector2 GetCenterOfSquareWorld(Vector3 position)
+    {
+        Vector3Int CellPosition = MyGrid.WorldToCell(position);
+        return MyGrid.GetCellCenterWorld(CellPosition);
+
+    }
+    public bool IsPositionInBounds(Vector3 position)
+    {
+        return IsCellInBounds(MyGrid.WorldToCell(position));
+    }
+
+    public bool IsCellInBounds(Vector2Int pos)
+    {
+        if (pos.x < 0 || pos.y < 0)
+        {
+            return false;
+        }
+
+        if (pos.x >= GridSize || pos.y >= GridSize)
+        {
+            return false;
+        }
+
+        return true;
+
+
+
+    }
+
+
+    public bool IsCellInBounds(Vector3Int pos)
+    {
+        if (pos.x < 0 || pos.y < 0)
+        {
+           return false;
+        }
+
+        if (pos.x >= GridSize || pos.y >= GridSize)
+        {
+            return false;
+        }
+
+        return true;
+
+
+
+    }
+
+
+
+
+    public void HighlightAll()
+    {
+        for (int i = 0; i < GridSize; i++)
+        {
+            for (int j = 0; j < GridSize; j++)
+            {
+              //  Gizmos.color = Color3;
+
+                Vector3Int cellpos = new Vector3Int(i, j);
+                Gizmos.DrawSphere(MyGrid.GetCellCenterWorld(cellpos),radius * 0.5f);
+
+            
+            }
+        }
+
+    }
+
+
+
+
+
+
+
+
+
+    private void Update()
+    {
+        Vector3 MousePosScreen = Mouse.current.position.ReadValue();
+        Vector3 MousePosWorld = Camera.main.ScreenToWorldPoint(MousePosScreen);
+        Vector3Int MousePosCell= MyGrid.WorldToCell(MousePosWorld);
+        CellName = GetSquareNameCell((Vector2Int)MousePosCell);
+    }
+
+
+
+
+
+    private void OnDrawGizmos()
+    {
+        MyGrid.cellSize = Vector3.one * (1f / ((float)GridSize));
+
+       
+
+        MyGrid.gameObject.transform.localPosition = -Vector2.one /2f;
+
+     //   MousePosScreen = Mouse.current.position.ReadValue();
+      //  MousePosWorld = Camera.main.ScreenToWorldPoint(MousePosScreen);
+      //  MousePosGrid = MyGrid.GetCellCenterWorld(MyGrid.WorldToCell(MousePosWorld));
+
+  
+
+       // Gizmos.color = Color1;
+      //  Gizmos.DrawSphere(MousePosWorld, radius);
+//
+       // Gizmos.color = Color2;
+       // Gizmos.DrawSphere(MousePosGrid, radius);
+
+       // HighlightAll();
+    }
+
+
+
+}

@@ -9441,82 +9441,86 @@ MonoBehaviour:
   MyGrid: {fileID: 1134544363}
   PieceMoveTime: 0.1
   radius: 0.08
-  GridSize: 8
+  _GridSize: 8
   GameBoard: {fileID: 932651634}
   text: {fileID: 305811770}
   SelectedPiece: {fileID: 0}
-  SquareLookup:
-  - {fileID: 1151224484}
-  - {fileID: 503818662}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 2135243770}
-  - {fileID: 780873516}
-  - {fileID: 1946941617}
-  - {fileID: 1975071089}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 1877066975}
-  - {fileID: 239510012}
-  - {fileID: 119186974}
-  - {fileID: 1203603795}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 1208423716}
-  - {fileID: 597848524}
-  - {fileID: 635834745}
-  - {fileID: 1769479589}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 569170020}
-  - {fileID: 1196979142}
-  - {fileID: 658420685}
-  - {fileID: 2066916718}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 65610041}
-  - {fileID: 1049237704}
-  - {fileID: 1840152708}
-  - {fileID: 216216537}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 410826877}
-  - {fileID: 509266597}
-  - {fileID: 2105910190}
-  - {fileID: 642300343}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 645213414}
-  - {fileID: 1922482483}
-  - {fileID: 663317840}
-  - {fileID: 2146448877}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 1004721787}
-  - {fileID: 2124857828}
+  Pieces: []
   EnPassantSquare: {x: -1, y: -1}
   ChessPiecePrefab: {fileID: 5552310994720853995, guid: 2c04e4292ed204e448f01257f36e2715, type: 3}
   CellName: 
-  WhiteQueenCastle: 0
-  WhiteKingCastle: 0
-  BlackQueenCastle: 0
-  BlackKingCastle: 0
+  CurrentChessPosition:
+    WhiteQueenCastle: 1
+    WhiteKingCastle: 1
+    BlackQueenCastle: 1
+    BlackKingCastle: 1
+    SquareLookup:
+    - {fileID: 1151224484}
+    - {fileID: 503818662}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 2135243770}
+    - {fileID: 780873516}
+    - {fileID: 1946941617}
+    - {fileID: 1975071089}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 1877066975}
+    - {fileID: 239510012}
+    - {fileID: 119186974}
+    - {fileID: 1203603795}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 1208423716}
+    - {fileID: 597848524}
+    - {fileID: 635834745}
+    - {fileID: 1769479589}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 569170020}
+    - {fileID: 1196979142}
+    - {fileID: 658420685}
+    - {fileID: 2066916718}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 65610041}
+    - {fileID: 1049237704}
+    - {fileID: 1840152708}
+    - {fileID: 216216537}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 410826877}
+    - {fileID: 509266597}
+    - {fileID: 2105910190}
+    - {fileID: 642300343}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 645213414}
+    - {fileID: 1922482483}
+    - {fileID: 663317840}
+    - {fileID: 2146448877}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 1004721787}
+    - {fileID: 2124857828}
+    Size: 8
+  SquareControlLookup: []
 --- !u!4 &1483478552
 Transform:
   m_ObjectHideFlags: 0
@@ -12314,7 +12318,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51e61062ad9f8214d8a44fb82e783ee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  ShowIllegal: 0
+  ShowIllegal: 1
   PieceColor: {r: 0.86477983, g: 1, b: 0.9177949, a: 0.9529412}
   PieceMaterialWhite: {fileID: 2100000, guid: 779ac1515cc12ba438a8d7ca8ef405dc, type: 2}
   PieceMaterialBlack: {fileID: 2100000, guid: 51a8580df64f3b24da0b04de3d9b5129, type: 2}

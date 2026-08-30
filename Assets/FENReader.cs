@@ -8,10 +8,6 @@ public class FENReader : MonoBehaviour
     public Vector2Int CellPosition;
     public ChessBoard Board;
 
- 
-   
-
-
     [ContextMenu("Place Piece")]
     public void PlaceSinglePiece()
     {
@@ -64,11 +60,15 @@ public class FENReader : MonoBehaviour
             bool isWhite = false;
             ChessPiece.PieceTypes pt = ChessPiece.LetterToPiece(c.ToString(),out isWhite);
 
-            Debug.Log(x + "," + y);
+          //  Debug.Log(x + "," + y);
             Board.PlacePiece(new Vector2Int(x,Board.GridSize - 1 - y), pt, isWhite);
 
             x++;
         }
+
+
+
+
 
         index += 3;
 
@@ -77,7 +77,7 @@ public class FENReader : MonoBehaviour
 
         while (index < FEN.Length && !exit)
         {
-            Debug.Log(FEN[index]);
+           // Debug.Log(FEN[index]);
 
 
 
@@ -143,7 +143,7 @@ public class FENReader : MonoBehaviour
             {
                 x += c - '0';
 
-                Debug.Log(i + "," + c + "," + x + ",");
+           //     Debug.Log(i + "," + c + "," + x + ",");
 
 
                 continue;
@@ -165,7 +165,7 @@ public class FENReader : MonoBehaviour
 
             x++;
 
-            Debug.Log(i + "," + c + "," + x + ",");
+         //   Debug.Log(i + "," + c + "," + x + ",");
 
         }
 

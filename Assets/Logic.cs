@@ -52,6 +52,17 @@ public static class Logic
 
     }
 
+    public static float Chebyshev(Vector2Int v1, Vector2Int v2)
+    {
+        v1 -= v2;
+
+        Abs(v1);
+
+        return Max(v1);
+
+
+
+    }
 
 
 
@@ -273,6 +284,13 @@ public static class Logic
 
         return true;
     }
+
+
+
+
+
+
+
 
     public static RaycastHit2D RaycastByTypes(IEnumerable<System.Type> types, Func<bool, bool, bool> inputoperator, Vector3 origin, Vector3 direction, float distance)
     {

@@ -7,11 +7,12 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
+using static ChessBoard;
+using static ChessPiece.ChessMove;
 using static Logic;
+using static UnityEngine.Audio.ProcessorInstance;
 using static UnityEngine.Rendering.DebugUI;
 using static UnityEngine.RuleTile.TilingRuleOutput;
-using static ChessPiece.ChessMove;
-using static ChessBoard;
 
 public class ChessPiece : MonoBehaviour 
 {
@@ -24,9 +25,15 @@ public class ChessPiece : MonoBehaviour
 
     public PieceTypes PieceType = PieceTypes.Pawn;
     public Vector2Int CellPosition = Vector2Int.zero;
-
- 
-
+    public enum PieceTypes
+    {
+        Pawn = 0,
+        Knight = 1,
+        Bishop = 2,
+        Rook = 3,
+        Queen = 4,
+        King = 5,
+    }
 
     [System.Serializable]
     public class ChessMove
@@ -96,10 +103,6 @@ public class ChessPiece : MonoBehaviour
 
         public static implicit operator Vector2Int(ChessMove O) => O.Position;
     }
-
-
-    
-
     public List<ChessMove> Moves = new();
     public Color MoveColor;
 
@@ -114,14 +117,15 @@ public class ChessPiece : MonoBehaviour
     {
         return !(this.IsWhite == piece.IsWhite);
     }
-
-
-
     public string PieceToLetter()
+    {
+        return PieceToLetter(this);
+    }
+    static public string PieceToLetter(ChessPiece piece)
     {
         string output = "";
 
-        switch (PieceType)
+        switch (piece.PieceType)
         {
             case PieceTypes.Pawn:
                 output = "p";
@@ -144,18 +148,14 @@ public class ChessPiece : MonoBehaviour
 
         }
 
-        if (IsWhite)
+        if (piece.IsWhite)
         {
             output = output.ToUpper();
 
         }
 
-
         return output;
-
-
     }
-
 
     static public PieceTypes LetterToPiece(string letter, out bool isWhite)
     {
@@ -191,7 +191,6 @@ public class ChessPiece : MonoBehaviour
         return type;
     }
 
-
     public void UpdatePieceType()
     {
 
@@ -222,20 +221,15 @@ public class ChessPiece : MonoBehaviour
             return;
         }
 
-        GetMoves(ChessBoard.Instance.CurrentChessPosition);
+        //GetMoves(ChessBoard.Instance.CurrentChessPosition);
 
     }
-
-
-
     public void UpdatePieceType(PieceTypes p)
     {
         PieceType = p;
 
         UpdatePieceType();
     }
-
-
 
     System.Collections.IEnumerator AnimatePieceMovement(float time,float steps)
     {
@@ -264,30 +258,18 @@ public class ChessPiece : MonoBehaviour
 
     }
 
-
-    static public void GenerateKightMovesAtPosition(ChessPosition chPos, Vector2Int Square, bool iswhite, ref List<ChessMove> moves)
+    static public void GenerateKnightMovesAtPosition(ChessPosition chPos, Vector2Int Square, bool iswhite, ref List<ChessMove> moves)
     {
-        ClassifyAndAddMove(chPos ,Square + Vector2Int.up * 2 + Vector2Int.left, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.up * 2 + Vector2Int.right, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.down * 2 + Vector2Int.left, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.down * 2 + Vector2Int.right, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.up + Vector2Int.left * 2, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.up + Vector2Int.right * 2, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.down + Vector2Int.left * 2, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.down + Vector2Int.right * 2, iswhite, moves);
+        TryAddMove(new(Square + Vector2Int.up * 2 + Vector2Int.left, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.up * 2 + Vector2Int.right, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.down * 2 + Vector2Int.left, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.down * 2 + Vector2Int.right, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.up + Vector2Int.left * 2, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.up + Vector2Int.right * 2, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.down + Vector2Int.left * 2, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.down + Vector2Int.right * 2, iswhite), chPos, moves);
     }
 
-    public void GenerateKightMoves()
-    {
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.up * 2 + Vector2Int.left, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.up * 2 + Vector2Int.right, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.down * 2 + Vector2Int.left, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.down * 2 + Vector2Int.right, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.up + Vector2Int.left * 2, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.up + Vector2Int.right * 2, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.down + Vector2Int.left * 2, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.down + Vector2Int.right * 2, IsWhite));
-    }
     public static void ClassifyAndAddMove(ChessPosition chPos, Vector2Int square, bool isWhite, List<ChessMove> moves)
     {
         if (!chPos.InBounds(square))
@@ -296,11 +278,6 @@ public class ChessPiece : MonoBehaviour
             return;
          
         }
-
-
-
-
-
 
         if (chPos.TryGetPieceAtCell(square, out ChessPiece p))
         {
@@ -319,88 +296,74 @@ public class ChessPiece : MonoBehaviour
             moves.Add(new(square, isWhite));
         }
     }
-
-
-
-
-    static public void GenerateKingMovesAtPosition(ChessPosition chPos, Vector2Int Square, bool iswhite, ref List<ChessMove> moves)
+    static public void GenerateKingMovesAtPosition(ChessPosition chPos, Vector2Int Square, bool iswhite, ref List<ChessMove> moves, bool ignoreKingSafety)
     {
 
-        ClassifyAndAddMove(chPos, Square + Vector2Int.up + Vector2Int.left, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.up + Vector2Int.right, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.down + Vector2Int.left, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.down + Vector2Int.right, iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.left , iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.right , iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.up,  iswhite, moves);
-        ClassifyAndAddMove(chPos, Square + Vector2Int.down , iswhite, moves);
+        TryAddMove(new(Square + Vector2Int.up + Vector2Int.left, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.up + Vector2Int.right, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.down + Vector2Int.left, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.down + Vector2Int.right, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.left, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.right, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.up, iswhite), chPos, moves);
+        TryAddMove(new(Square + Vector2Int.down, iswhite), chPos, moves);
 
-        if (chPos.CanCastleSide(iswhite, true))
+
+        if (ignoreKingSafety || ChessPosition.IsKingInCheck(chPos,iswhite))
         {
-            if (RaycastDirectionForPieceAtPosition(chPos, Square, Vector2Int.right, out ChessPiece p))
+            return;
+        }
+
+        
+
+        if (chPos.CanCastleSide(iswhite, true) )
+        {
+            if (RaycastDirectionForPieceAtPosition(chPos, Square, Vector2Int.right, out ChessPiece p, iswhite, true))
             {
+              //  Debug.Log((iswhite) ? "White" : "Black");
+
+
+
                 if (p.PieceType == PieceTypes.Rook && !p.HasMoved)
                 {
-                    ClassifyAndAddMove(chPos,Square + Vector2Int.right * 2, iswhite,moves);
+                    TryAddMove(new (Square + Vector2Int.right * 2,MoveTypes.Castle, iswhite), chPos, moves);
 
                 }
             }
+            else
+            {
+                TryAddMove(new(Square + Vector2Int.right * 2, MoveTypes.Castle, iswhite) { IsLegal = false}, chPos, moves);
+
+            }
         }
+
+        
+        
 
         if (chPos.CanCastleSide(iswhite, false))
         {
-            if (RaycastDirectionForPieceAtPosition(chPos, Square, Vector2Int.left, out ChessPiece p))
+            if (RaycastDirectionForPieceAtPosition(chPos, Square, Vector2Int.left, out ChessPiece p,iswhite,true))
             {
+             //   Debug.Log((iswhite) ? "White" : "Black");
+
+
+
                 if (p.PieceType == PieceTypes.Rook && !p.HasMoved)
                 {
-                    ClassifyAndAddMove(chPos, Square + Vector2Int.left * 2, iswhite, moves);
+                    TryAddMove(new(Square + Vector2Int.left * 2, MoveTypes.Castle, iswhite), chPos, moves);
                 }
             }
-        }
+            else
+            {
+                TryAddMove(new(Square + Vector2Int.left * 2, MoveTypes.Castle, iswhite) { IsLegal = false }, chPos, moves);
 
+            }
+        }
+        
 
     }
 
 
-
-    public void GenerateKingMoves()
-    {
-
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.up, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.up + Vector2Int.right, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.down, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.down + Vector2Int.right, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.up + Vector2Int.left, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.left, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.down + Vector2Int.left, IsWhite));
-        TryAddMove(new ChessMove(CellPosition + Vector2Int.right, IsWhite));
-
-        if (ChessBoard.Instance.CanCastleSide(IsWhite, true))
-        {
-            if (RaycastDirectionForPiece(Vector2Int.right, out ChessPiece p))
-            {
-                if (p.PieceType == PieceTypes.Rook && !p.HasMoved)
-                {
-                    TryAddMove(new ChessMove(CellPosition + Vector2Int.right * 2, IsWhite));
-
-                }
-            }
-        }
-
-        if (ChessBoard.Instance.CanCastleSide(IsWhite, false))
-        {
-            if (RaycastDirectionForPiece(Vector2Int.left, out ChessPiece p))
-            {
-                if (p.PieceType == PieceTypes.Rook && !p.HasMoved)
-                {
-                    TryAddMove(new ChessMove(CellPosition + Vector2Int.left * 2, IsWhite));
-
-                }
-            }
-        }
-
-
-    }
 
 
     public void Castle(Vector2Int start, Vector2Int pos, ChessPiece king)
@@ -424,8 +387,11 @@ public class ChessPiece : MonoBehaviour
         }
     }
 
-    public static bool RaycastDirectionForPieceAtPosition(ChessPosition chPos ,Vector2Int start, Vector2Int dir, out ChessPiece p)
+    public static bool RaycastDirectionForPieceAtPosition(ChessPosition chPos ,Vector2Int start, Vector2Int dir, out ChessPiece p,bool isWhite, bool forbidAttacks = false)
     {
+        //  Debug.Log(forbidAttacks + " forbidAttacks");
+
+     //   Debug.Log((isWhite) ? "White" : "Black");
         Vector2Int possiblePos;
         int index = 0;
         p = null;
@@ -435,14 +401,25 @@ public class ChessPiece : MonoBehaviour
 
             possiblePos = start + dir * index;
 
+
             if (!chPos.InBounds(possiblePos))
             {
+               // Debug.Log("OOB");
+
                 break;
             }
 
             if (chPos.TryGetPieceAtCell(possiblePos, out p))
             {
+                //Debug.Log("Found");
+
                 return true;
+            }
+
+            if (forbidAttacks && chPos.IsSquareDefended(possiblePos, isWhite))
+            {
+                Debug.Log("check");
+                return false;
             }
 
         }
@@ -450,14 +427,10 @@ public class ChessPiece : MonoBehaviour
         return false;
     }
 
-
     bool RaycastDirectionForPiece(Vector2Int dir, out ChessPiece p)
     {
         return RaycastDirectionForPiece(CellPosition, dir, out p);
     }
-
-
-
 
     bool RaycastDirectionForPiece(Vector2Int start, Vector2Int dir, out ChessPiece p)
     {
@@ -485,49 +458,6 @@ public class ChessPiece : MonoBehaviour
 
         return false;
     }
-
-
-
-    void RaycastDirection(Vector2Int dir)
-    {
-        Vector2Int possiblePos;
-
-        int index = 0;
-
-        while (index < 10000)
-        {
-            index++;
-
-            possiblePos = CellPosition + dir * index;
-
-            if (!ChessBoard.Instance.IsCellInBounds(possiblePos))
-            {
-                break;
-            }
-
-            if (!TryAddMove(new ChessMove(possiblePos, IsWhite)))
-            {
-                break;
-            }
-                      
-        }
-    }
-
-
-    public void GenerateBishopMoves()
-    {
-        Vector2Int dir = Vector2Int.one;
-        RaycastDirection(dir);
-        dir = dir.Rotate90();
-        RaycastDirection(dir);
-        dir = dir.Rotate90();
-        RaycastDirection(dir);
-        dir = dir.Rotate90();
-        RaycastDirection(dir);
-
-
-    }
-
 
     public static void GenerateBishopMovesAtPosition(ChessPosition chPos, Vector2Int Square, bool iswhite, ref List<ChessMove> moves)
     {
@@ -558,9 +488,6 @@ public class ChessPiece : MonoBehaviour
     {
         Vector2Int possiblePos;
         int index = 0;
-        
-
-
 
         while (index < 10000)
         {
@@ -594,62 +521,14 @@ public class ChessPiece : MonoBehaviour
             {
                 moves.Add(new(possiblePos, isWhite));
             }
-
-
-
-
-
-
-
-
-
-
-
-
-
-            /*
-
-
-
-            if (!TryAddMove(new ChessMove(possiblePos, isWhite)))
-            {
-                break;
-            }
-
-            */
-
         }
     }
 
-
-
-
-   static public void GenerateQueenMovesAtPosition(ChessPosition chPos, Vector2Int Square, bool iswhite, ref List<ChessMove> moves)
+    static public void GenerateQueenMovesAtPosition(ChessPosition chPos, Vector2Int Square, bool iswhite, ref List<ChessMove> moves)
     {
         GenerateBishopMovesAtPosition(chPos, Square, iswhite, ref moves);
         GenerateRookMovesAtPosition(chPos, Square, iswhite, ref moves);
     }
-
-
-    public void GenerateRookMoves()
-    {
-        Vector2Int dir = Vector2Int.up;
-        RaycastDirection(dir);
-        dir = dir.Rotate90();
-        RaycastDirection(dir);
-        dir = dir.Rotate90();
-        RaycastDirection(dir);
-        dir = dir.Rotate90();
-        RaycastDirection(dir);
-
-    }
-
-    public void GenerateQueenMoves()
-    {
-        GenerateRookMoves();
-        GenerateBishopMoves();
-    }
-
 
     static bool TryAddMove(ChessMove move, ChessPosition chPos, List<ChessMove> moves)
     {
@@ -675,6 +554,8 @@ public class ChessPiece : MonoBehaviour
             }
             else
             {
+                move.IsCapture = true;
+
                 moves.Add(move);
                 return true;
 
@@ -917,18 +798,7 @@ public class ChessPiece : MonoBehaviour
 
         if (ChessBoard.Instance.TryGetPieceAtCell(potentialMove,out ChessPiece p))
         {
-            if (p.PieceType == PieceTypes.King && p.IsWhite != IsWhite)
-            {
-                potentialMove.IsLegal = true;
-                potentialMove.IsCapture = true;
-
-                Moves.Add(potentialMove);
-
-                return true;
-            }
-
-
-
+           
             if (!potentialMove.AllowsCaptures)
             {
                 potentialMove.IsLegal = false;
@@ -979,7 +849,7 @@ public class ChessPiece : MonoBehaviour
             case PieceTypes.Knight:
                 //GenerateKightMoves();
 
-                GenerateKightMovesAtPosition(chPos, CellPosition, IsWhite, ref Moves);
+                GenerateKnightMovesAtPosition(chPos, CellPosition, IsWhite, ref Moves);
                 break;
             case PieceTypes.Bishop:
                 GenerateBishopMovesAtPosition(chPos, CellPosition, IsWhite, ref Moves);
@@ -991,13 +861,13 @@ public class ChessPiece : MonoBehaviour
 
                 break;
             case PieceTypes.Queen:
-                GenerateQueenMoves();
+                GenerateQueenMovesAtPosition(chPos, CellPosition, IsWhite, ref Moves);
                 break;
             case PieceTypes.King:
-                GenerateKingMovesAtPosition(chPos, CellPosition, IsWhite, ref Moves);
+                GenerateKingMovesAtPosition(chPos, CellPosition, IsWhite, ref Moves, ignoreKingSafety);
 
             //    GenerateKingMoves();
-                PruneOOB();
+               // PruneOOB();
 
                 break;
             default:
@@ -1076,15 +946,7 @@ public class ChessPiece : MonoBehaviour
 
 
 
-    public enum PieceTypes
-    {
-        Pawn = 0,
-        Knight = 1,
-        Bishop = 2,
-        Rook = 3,
-        Queen = 4,
-        King = 5,
-    }
+
     void FixTransform()
     {
       
@@ -1099,22 +961,11 @@ public class ChessPiece : MonoBehaviour
     }
 
 
-
     public void Init()
     {
         UpdatePieceType();
         FixTransform();
     }
-
-    private void OnValidate()
-    {
-      //  Init();
-      //  StartCoroutine(AnimatePieceMovement(GController.PieceMoveTime, GController.PieceMoveTime * 100f));
-
-
-    }
-
-   
 
     private void OnEnable()
     {
@@ -1129,7 +980,6 @@ public class ChessPiece : MonoBehaviour
 
         // Debug.Log((p) ? "White" : " Black");
     }
-
 
     void HandlePawns(Vector2Int cell)
     {
@@ -1167,9 +1017,6 @@ public class ChessPiece : MonoBehaviour
         }
 
     }
-
-
-
 
     public bool TryMove(Vector2Int cell)
     {
@@ -1245,10 +1092,6 @@ public class ChessPiece : MonoBehaviour
 
             HasMoved = true;
 
-           // ChessBoard.Instance.RepopulateControlLookup();
-
-
-
             return true;
         }
 
@@ -1277,8 +1120,6 @@ public class ChessPiece : MonoBehaviour
         GetMoves(ChessBoard.Instance.CurrentChessPosition);
         IsSelected = true;
     }
-
-
 
     public void OnPointerUp(PointerEventData eventData)
     {

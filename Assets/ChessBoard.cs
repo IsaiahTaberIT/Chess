@@ -169,7 +169,6 @@ public class ChessBoard : MonoBehaviour
 
             return false;
         }
-
         static public bool IsKingInCheck(ChessPosition chPos, bool isWhite)
         {
             List<ChessMove> allmoves = new List<ChessMove>();
@@ -223,7 +222,6 @@ public class ChessBoard : MonoBehaviour
 
             return false;
         }
-
         public void RemovePiece(Vector2Int pos)
         {
             if (TryGetPieceAtCell(pos, out _))
@@ -231,13 +229,133 @@ public class ChessBoard : MonoBehaviour
                 SquareLookup[GetArrayPosition(pos)] = null;
             }
         }
-
         public void AddPiece(Vector2Int pos, ChessPiece p)
         {
           
                 SquareLookup[GetArrayPosition(pos)] = p;
             
         }
+
+        public bool IsSquareDefended(Vector2Int pos, bool isWhite)
+        {
+
+            
+            ChessPiece p = null;
+            Vector2Int dir = Vector2Int.right;
+
+            for (int i = 0; i < 4; i++)
+            {
+                ChessPiece.RaycastDirectionForPieceAtPosition(this, pos, dir, out p,isWhite);
+                if (CanPieceSeeSquare(pos, p, isWhite, PieceTypes.Queen, PieceTypes.Rook, PieceTypes.King))
+                {
+                    return true;
+                }
+               dir = dir.Rotate90();
+            }
+
+            dir = Vector2Int.one;
+
+            for (int i = 0; i < 4; i++)
+            {
+                ChessPiece.RaycastDirectionForPieceAtPosition(this, pos, dir, out p, isWhite);
+                if (CanPieceSeeSquare(pos, p, isWhite, PieceTypes.Queen, PieceTypes.Bishop, PieceTypes.King))
+                {
+                    return true;
+                }
+                dir = dir.Rotate90();
+            }
+
+            List<ChessMove> knightMoves = new List<ChessMove>();
+
+            ChessPiece.GenerateKnightMovesAtPosition(this, pos, isWhite, ref knightMoves);
+
+
+            for (int i = 0; i < knightMoves.Count; i++)
+            {
+                if (TryGetPieceAtCell(knightMoves[i], out p))
+                {
+                    if (CanPieceSeeSquare(pos, p, isWhite, PieceTypes.Knight))
+                    {
+                        return true;
+                    }
+                }
+               
+            }
+
+            Vector2Int pawnCheckDir = Vector2Int.one;
+            pawnCheckDir.y *= isWhite ? 1 : -1;
+
+            if (TryGetPieceAtCell(pos + pawnCheckDir, out p))
+            {
+                if (p.PieceType == PieceTypes.Pawn && p.IsWhite != isWhite)
+                {
+                    return true;
+                }
+            }
+            pawnCheckDir.x *= -1;
+
+            if (TryGetPieceAtCell(pos + pawnCheckDir, out p))
+            {
+                if (p.PieceType == PieceTypes.Pawn && p.IsWhite != isWhite)
+                {
+                    return true;
+                }
+            }
+
+
+
+
+
+            return false;
+            
+
+
+
+
+
+        }
+
+        public bool CanPieceSeeSquare(Vector2Int pos,ChessPiece p, bool isWhite, params ChessPiece.PieceTypes[] types)
+        {
+            if (p== null)
+            {
+              //  Debug.Log("null");
+                return false;
+            }
+
+            for (int i = 0; i < types.Length; i++)
+            {
+                if (p.IsWhite == isWhite)
+                {
+                    return false;
+                }
+
+
+                if (p.PieceType == types[i])
+                {
+                    if (types[i] == PieceTypes.King)
+                    {
+                        if ((int)Logic.Chebyshev(pos, p.CellPosition) == 1)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            return false;
+                        }
+
+                    }
+                  
+                    return true;
+
+
+                }
+            }
+
+            return false;
+
+        }
+
 
 
 
@@ -248,12 +366,12 @@ public class ChessBoard : MonoBehaviour
             {
                 SquareLookup = (ChessPiece[])this.SquareLookup?.Clone(),
                 Size = this.Size,
-                    WhiteQueenCastle = this.WhiteQueenCastle,
-          WhiteKingCastle = this.WhiteKingCastle,
-          BlackQueenCastle = this.BlackQueenCastle,
-          BlackKingCastle = this.BlackKingCastle,
+                WhiteQueenCastle = this.WhiteQueenCastle,
+                WhiteKingCastle = this.WhiteKingCastle,
+                BlackQueenCastle = this.BlackQueenCastle,
+                BlackKingCastle = this.BlackKingCastle,
 
-    }; 
+            };
 
         }
 
@@ -309,64 +427,6 @@ public class ChessBoard : MonoBehaviour
 
 
 
-    public void RepopulateControlLookup()
-    {
-
-        Pieces = new List<ChessPiece>(GameObject.FindObjectsByType<ChessPiece>(FindObjectsSortMode.None));
-        SquareControlLookup = new SquareControlInfo[GridSize * GridSize];
-
-      //  Debug.Log(SquareControlLookup[0]);
-
-
-        foreach (ChessPiece p in Pieces)
-        {
-            if (p == null)
-            {
-                continue;
-            }
-
-            p.GetMoves(CurrentChessPosition, true);
-
-
-            foreach (ChessMove move in p.Moves)
-            {
-                ChessMove.MoveTypes t = move.Type;
-
-
-
-                if (!(t == ChessMove.MoveTypes.Standard || t == ChessMove.MoveTypes.CaptureOnly))
-                {
-                    continue ;
-                }
-
-
-
-
-                int arrayPos = GetArrayPosition(move);
-
-               // Debug.Log(arrayPos);
-
-
-                SquareControlInfo info = SquareControlLookup[arrayPos];
-
-
-                Debug.Log(info);
-
-
-                bool iw = p.IsWhite;
-
-           
-
-
-                info.IncrementCounter(iw);
-
-                SquareControlLookup[arrayPos] = info;
-
-
-
-            }
-        }
-    }
 
 
 

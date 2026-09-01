@@ -24,8 +24,7 @@ public class FENReader : MonoBehaviour
             return;
         }
 
-         Board.ClearBoard();
-
+        Board.ClearBoard();
 
         int x = 0;
         int y = 0;
@@ -51,7 +50,6 @@ public class FENReader : MonoBehaviour
                 continue;
             }
 
-
             if (c == ' ')
             {
                 break;
@@ -59,7 +57,6 @@ public class FENReader : MonoBehaviour
 
             bool isWhite = false;
             ChessPiece.PieceTypes pt = ChessPiece.LetterToPiece(c.ToString(),out isWhite);
-
           //  Debug.Log(x + "," + y);
             Board.PlacePiece(new Vector2Int(x,Board.GridSize - 1 - y), pt, isWhite);
 
@@ -67,10 +64,37 @@ public class FENReader : MonoBehaviour
         }
 
 
+        index += 1;
+
+        if (!DecideMove(FEN[index]))
+        {
+            Debug.Log("no move order info");
+        }
+
+        index += 2;
+
+         Debug.Log(FEN[index]);
 
 
 
-        index += 3;
+        bool DecideMove(char c)
+        {
+            if (c == 'w')
+            {
+                GameLogic.Instance.IsWhiteTurn = true;
+                Board.CurrentChessPosition.IsWhitesTurn = true;
+                return true;
+            }
+            else if (c == 'b')
+            {
+                GameLogic.Instance.IsWhiteTurn = false;
+                Board.CurrentChessPosition.IsWhitesTurn = false;
+                return true;
+            }
+
+            return false;
+
+        }
 
         bool exit = false;
         Board.ForfeitCastle();

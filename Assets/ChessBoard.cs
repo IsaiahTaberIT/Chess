@@ -15,11 +15,6 @@ public class ChessBoard : MonoBehaviour
 
     [SerializeField] private Grid MyGrid;
     public float PieceMoveTime = 0.2f;
-    public float radius = 1.0f;
-    //   public int GridSize = 8;
-
-
-
     [SerializeField]
     private int _GridSize;
     public int GridSize
@@ -32,18 +27,18 @@ public class ChessBoard : MonoBehaviour
         }
 
     }
-
-
-
-
     public GameObject GameBoard;
     public TextMeshProUGUI text;
     public ChessPiece SelectedPiece;
   //  public ChessPiece[] SquareLookup => CurrentChessPosition.SquareLookup;
     public List<ChessPiece> Pieces;
 
+    public Vector2Int EnPassantSquare
+    {
+        get { return CurrentChessPosition.EnPassantSquare; }
+        set { CurrentChessPosition.EnPassantSquare = value; }
+    }
 
-    public Vector2Int EnPassantSquare = Vector2Int.one * -1;
     public ChessPiece ChessPiecePrefab;
 
     public static Action OnBoardDimensionsChanged = () => { };
@@ -90,6 +85,8 @@ public class ChessBoard : MonoBehaviour
         public bool WhiteKingCastle = true;
         public bool BlackQueenCastle = true;
         public bool BlackKingCastle = true;
+        public bool IsWhitesTurn = true;
+        public Vector2Int EnPassantSquare = Vector2Int.one * -1;
         public ChessPiece[] SquareLookup;
         public ChessPosition ShallowCopy => (ChessPosition)this.MemberwiseClone();
 
@@ -178,7 +175,6 @@ public class ChessBoard : MonoBehaviour
             for (int i = 0; i < chPos.SquareLookup.Length; i++)
             {
 
-
                 if (chPos.SquareLookup[i] == null)
                 {
                     continue;
@@ -194,7 +190,7 @@ public class ChessBoard : MonoBehaviour
                     }
                     else
                     {
-                        chPos.SquareLookup[i].GetMoves(chPos,true);
+                        chPos.SquareLookup[i].GetMovesAtPosition(chPos,true);
                         allmoves.AddRange(chPos.SquareLookup[i].Moves);
 
                     }
@@ -224,10 +220,12 @@ public class ChessBoard : MonoBehaviour
         }
         public void RemovePiece(Vector2Int pos)
         {
-            if (TryGetPieceAtCell(pos, out _))
-            {
-                SquareLookup[GetArrayPosition(pos)] = null;
-            }
+            Debug.Log("remove");
+            Debug.Log(SquareLookup[GetArrayPosition(pos)]);
+            SquareLookup[GetArrayPosition(pos)] = null;
+            Debug.Log(SquareLookup[GetArrayPosition(pos)]);
+
+
         }
         public void AddPiece(Vector2Int pos, ChessPiece p)
         {
@@ -355,8 +353,42 @@ public class ChessBoard : MonoBehaviour
             return false;
 
         }
+        public void GetAllLegalMovesForColor( bool isWhite, ref List<ChessMove> legalMoves)
+        {
+            GetAllLegalMovesForColor(this, isWhite, ref legalMoves);
+        }
+
+        public static void GetAllLegalMovesForColor(ChessPosition chPos, bool isWhite, ref List<ChessMove> legalMoves)
+        {
+            for (int i = 0; i < chPos.SquareLookup.Length; i++)
+            {
+                if (chPos.SquareLookup[i] == null || chPos.SquareLookup[i].IsWhite != isWhite)
+                {
+                    continue;
+                }
+                else
+                {
+                    chPos.SquareLookup[i].GetMovesAtPosition(chPos);
+
+                    for (int j = 0; j < chPos.SquareLookup[i].Moves.Count; j++)
+                    {
+                        if (chPos.SquareLookup[i].Moves[j].IsLegal)
+                        {
+                            legalMoves.Add(chPos.SquareLookup[i].Moves[j]);
+
+                        }
+                    }
+                }
+            }
+        }
 
 
+        public bool EnPassantAvailable()
+        {
+            // Debug.Log("Avaiable");
+            return InBounds(EnPassantSquare);
+
+        }
 
 
 
@@ -378,87 +410,6 @@ public class ChessBoard : MonoBehaviour
 
     }
 
-    [System.Serializable]
-    public struct SquareControlInfo
-    {
-        public int DefenceCountWhite;
-        public int DefenceCountBlack;
-
-        public void IncrementCounter(bool iswhite)
-        {
-            if (iswhite)
-            {
-                DefenceCountWhite++;
-            }
-            else
-            {
-                DefenceCountBlack++;
-            }
-        }
-    }
-
-    public SquareControlInfo[] SquareControlLookup;
-
-    [ContextMenu ("Check")]
-    public void IsKingInCheck(ChessPosition chessPosition)
-    {
-        foreach (ChessPiece p in Pieces)
-        {
-            if (p == null)
-            {
-                continue;
-            }
-
-            if (p.PieceType == PieceTypes.King)
-            {
-                Debug.Log(!IsSafeKingMove(p.CellPosition, p.IsWhite));
-            }
-        }
-    }
-
-
-
-
-    public void IsKingInCheck()
-    {
-        IsKingInCheck(CurrentChessPosition);
-
-    }
-
-
-
-
-
-
-    public bool IsSafeKingMove(Vector2Int pos, bool isWhite)
-    {
-
-        int posIndex = GetArrayPosition(pos);
-
-        if (!SquareControlLookup.IsValueInRange(posIndex))
-        {
-            return false;
-        }
-
-        if (isWhite)
-        {
-            if (SquareControlLookup[posIndex].DefenceCountBlack > 0)
-            {
-                return false;
-            }
-        }
-        else
-        {
-            if (SquareControlLookup[posIndex].DefenceCountWhite > 0)
-            {
-                return false;
-            }
-        }
-
-        return true;
-
-    }
-
     public bool CanCastleSide(bool iswhite,bool kingside)
     {
         if (!kingside && ((WhiteQueenCastle && iswhite) || (BlackQueenCastle && !iswhite)))
@@ -474,12 +425,6 @@ public class ChessBoard : MonoBehaviour
         return false;
 
     }
-
-    public bool IsCellSafe()
-    {
-        return false;
-    }
-    
 
     public void ForfeitCastle()
     {
@@ -544,57 +489,17 @@ public class ChessBoard : MonoBehaviour
 
     }
 
-
-
-    public static string ToBase26(int number)
-    {
-        if (number == 0)
-        {
-            return "a";
-        }
-
-        string result = "";
-
-        if (number < 0) 
-        {
-            number *= -1;
-            result += -1;
-        }
-
-
-
-        while (number > 0)
-        {
-            int remainder = number % 26;
-            result += (char)('a' + remainder);
-            number /= 26;
-        }
-
-        return result;
-    }
-
     public string GetSquareNameCell(Vector2Int pos)
     {
-        string output = ToBase26(pos.x);
+        string output = Logic.ToBase26(pos.x);
 
         output += pos.y + 1;
 
         return output;
     }
 
-
-
-
-
-
-    [ContextMenu("test")]
-    public void test()
-    {
-        PlacePiece(new Vector2Int(4, 4), PieceTypes.Queen, true);
-    }
     public void PlacePiece(Vector2Int pos, ChessPiece.PieceTypes type, bool isWhite)
     {
-
 
         GameObject newPieceGameobject = GameObject.Instantiate(ChessPiecePrefab.gameObject, MyGrid.transform);
         ChessPiece p = newPieceGameobject.GetComponent<ChessPiece>();
@@ -604,23 +509,10 @@ public class ChessBoard : MonoBehaviour
         p.IsWhite = isWhite;
         newPieceGameobject.SetActive(true);
 
-
         UpdatePiecePosition(pos, p);
-
         p.Init();
 
-
-
-
     }
-
-
-    public bool EnPassantAvailable()
-    {
-        return IsCellInBounds(EnPassantSquare);
-
-    }
-
 
 
     int GetArrayPosition(Vector2Int pos)
@@ -788,25 +680,33 @@ public class ChessBoard : MonoBehaviour
         Vector2Int cellPos = (Vector2Int)WorldToCell(Camera.main.ScreenToWorldPoint(eventData.position));
         if (SelectedPiece && SelectedPiece.IsSelected)
         {
-            SelectedPiece.TryMove(cellPos);
+            AttemptMove(cellPos);
         }
     }
     public void BoardClicked(PointerEventData eventData)
     {
        // Debug.Log("Clicked");
 
+        if (GameLogic.Instance == null)
+        {
+            return;
+        }
+
+        GameLogic GL = GameLogic.Instance;
+
+
         Vector2Int cellPos = (Vector2Int)WorldToCell(Camera.main.ScreenToWorldPoint(eventData.position));
 
         if (SelectedPiece && SelectedPiece.IsSelected)
         {
-            if (SelectedPiece.TryMove(cellPos))
+            if (AttemptMove(cellPos))
             {
-                SelectedPiece.DeSelectPiece();
+                
 
             }
             else
             {
-                if (TryGetPieceAtCell(cellPos, out ChessPiece p))
+                if (TryGetPieceAtCell(cellPos, out ChessPiece p) && p.IsWhite == GL.IsWhiteTurn)
                 {
                     SelectedPiece = p;
                     p.SelectPiece();
@@ -829,7 +729,7 @@ public class ChessBoard : MonoBehaviour
         }
         else
         {
-            if (TryGetPieceAtCell(cellPos, out ChessPiece p))
+            if (TryGetPieceAtCell(cellPos, out ChessPiece p) && p.IsWhite == GL.IsWhiteTurn)
             {
                 SelectedPiece = p;
                 p.SelectPiece();
@@ -838,16 +738,51 @@ public class ChessBoard : MonoBehaviour
         }
     }
     public static ChessBoard Instance { get; private set; }
+
+    public void Test3()
+    {
+        Debug.Log("moved");
+    }
+
+    public bool AttemptMove(Vector2Int pos)
+    {
+        if (SelectedPiece.TryMove(pos))
+        {
+            OnPieceMoved.Invoke();
+            return true;
+
+        }
+        return false;
+
+    }
+
+
+
     private void OnEnable()
     {
         if (Instance == null)
         {
             Instance = this;
-
         }
+
+        OnPieceMoved += Test3;
+
+
+
 
         ResizeBoard(); 
     }
+
+    private void OnDisable()
+    {
+
+        OnPieceMoved -= Test3;
+
+    }
+
+
+
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -914,22 +849,6 @@ public class ChessBoard : MonoBehaviour
 
     }
 
-    public void HighlightAll()
-    {
-        for (int i = 0; i < GridSize; i++)
-        {
-            for (int j = 0; j < GridSize; j++)
-            {
-              //  Gizmos.color = Color3;
-
-                Vector3Int cellpos = new Vector3Int(i, j);
-                Gizmos.DrawSphere(MyGrid.GetCellCenterWorld(cellpos),radius * 0.5f);
-
-            
-            }
-        }
-
-    }
 
 
     private void Update()

@@ -6,6 +6,7 @@ public class BoardUI : MonoBehaviour , IPointerUpHandler, IDragHandler , IPointe
 {
     public bool ShowIllegal;
     private ChessBoard _Board;
+
     public ChessBoard Board
     {
         get

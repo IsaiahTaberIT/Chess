@@ -9,6 +9,36 @@ using UnityEngine;
 using Random = System.Random;
 public static class Logic
 {
+
+    public static string ToBase26(int number)
+    {
+        if (number == 0)
+        {
+            return "a";
+        }
+
+        string result = "";
+
+        if (number < 0)
+        {
+            number *= -1;
+            result += -1;
+        }
+
+
+
+        while (number > 0)
+        {
+            int remainder = number % 26;
+            result += (char)('a' + remainder);
+            number /= 26;
+        }
+
+        return result;
+    }
+
+
+
     static public string InsertOnCode(this string baseString,string code,string insertValue)
     {
         for (int i = 0; i < baseString.Length; i++)
@@ -56,8 +86,8 @@ public static class Logic
     {
         v1 -= v2;
 
-        Abs(v1);
-
+        v1 = Abs(v1);
+ 
         return Max(v1);
 
 
@@ -108,6 +138,13 @@ public static class Logic
     {
         return new Vector2(Mathf.Abs(v.x), Mathf.Abs(v.y));
     }
+
+    public static Vector2Int Abs(Vector2Int v)
+    {
+        return new Vector2Int(Math.Abs(v.x), Math.Abs(v.y));
+    }
+
+
     public static float Min(this Vector2 v)
     {
         return Mathf.Min(v.x, v.y);

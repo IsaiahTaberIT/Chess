@@ -217,8 +217,8 @@ MonoBehaviour:
     y: 0
     width: 390
     height: 314
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 201, y: 226}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 15}
   m_Panes:
   - {fileID: 15}
@@ -243,8 +243,8 @@ MonoBehaviour:
     y: 0
     width: 574.6667
     height: 314
-  m_MinSize: {x: 50, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 52, y: 76}
+  m_MaxSize: {x: 4002, y: 4026}
   m_ActualView: {fileID: 14}
   m_Panes:
   - {fileID: 16}
@@ -299,8 +299,8 @@ MonoBehaviour:
     y: 0
     width: 315.3333
     height: 573.3333
-  m_MinSize: {x: 275, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 276, y: 76}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 21}
   m_Panes:
   - {fileID: 21}
@@ -328,7 +328,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 42.666668
+    y: 0
     width: 1280
     height: 36
   m_SerializedDataModeController:
@@ -607,8 +607,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Game\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 390
-    y: 78.66667
+    x: 391
+    y: 24
     width: 572.6667
     height: 288
   m_SerializedDataModeController:
@@ -682,7 +682,7 @@ MonoBehaviour:
       height: 480.00003
     m_MinimalGUI: 1
   m_defaultScale: 0.55625
-  m_LastWindowPixelSize: {x: 859, y: 432}
+  m_LastWindowPixelSize: {x: 572.6667, y: 288}
   m_ClearInEditMode: 1
   m_NoCameraWarning: 1
   m_LowResolutionForAspectRatios: 00000000000000000000
@@ -711,7 +711,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 78.66667
+    y: 24
     width: 389
     height: 288
   m_SerializedDataModeController:
@@ -730,10 +730,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs:
-      - m_Data: 49476
+      m_SelectedIDs: []
       m_LastClickedID:
-        m_Data: 49476
+        m_Data: 0
       m_ExpandedIDs:
       - m_Data: -1316
       - m_Data: -12
@@ -1388,9 +1387,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -0.26764032, y: 0.22996014, z: 711.37854}
+    m_Target: {x: -0.22982177, y: -0.20236707, z: 1350.5115}
     speed: 2
-    m_Value: {x: -0.26764032, y: 0.22996014, z: 711.37854}
+    m_Value: {x: -0.22982177, y: -0.20236707, z: 1350.5115}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1440,9 +1439,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 1.0281974
+    m_Target: 1.8406086
     speed: 2
-    m_Value: 1.0281974
+    m_Value: 1.8406086
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -3081,9 +3080,9 @@ MonoBehaviour:
       m_Data: 52754
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 50466
-    - m_Data: 50468
-    - m_Data: 50470
+    - m_Data: 50492
+    - m_Data: 50494
+    - m_Data: 50496
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -3116,9 +3115,9 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 50466
-    - m_Data: 50468
-    - m_Data: 50470
+    - m_Data: 50492
+    - m_Data: 50494
+    - m_Data: 50496
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -3201,7 +3200,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 392.6667
+    y: 338
     width: 963.6667
     height: 233.33331
   m_SerializedDataModeController:
@@ -3238,8 +3237,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 964.6667
-    y: 78.66667
+    x: 965.6667
+    y: 24
     width: 314.3333
     height: 547.3333
   m_SerializedDataModeController:

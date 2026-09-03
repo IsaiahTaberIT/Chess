@@ -81,13 +81,13 @@ public class FENReader : MonoBehaviour
         {
             if (c == 'w')
             {
-                GameLogic.Instance.IsWhiteTurn = true;
+                GameLogic.Instance.IsWhitesTurn = true;
                 Board.CurrentChessPosition.IsWhitesTurn = true;
                 return true;
             }
             else if (c == 'b')
             {
-                GameLogic.Instance.IsWhiteTurn = false;
+                GameLogic.Instance.IsWhitesTurn = false;
                 Board.CurrentChessPosition.IsWhitesTurn = false;
                 return true;
             }
@@ -134,12 +134,12 @@ public class FENReader : MonoBehaviour
             index++;
         }
 
-            
-
-        
 
 
 
+
+
+        Board.ResizeBoard();
 
 
 

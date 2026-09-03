@@ -209,13 +209,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 1418856673}
   NamePlateBlack: {fileID: 392271275}
-  PieceType: 0
-  CellPosition: {x: 4, y: 6}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &118483985
@@ -469,13 +470,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 623040973}
   NamePlateBlack: {fileID: 1997819646}
-  PieceType: 2
-  CellPosition: {x: 2, y: 0}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &185141045
@@ -890,13 +892,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 2082440544}
   NamePlateBlack: {fileID: 1491701745}
-  PieceType: 0
-  CellPosition: {x: 5, y: 1}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &239510008
@@ -989,13 +992,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 1579018134}
   NamePlateBlack: {fileID: 669040672}
-  PieceType: 1
-  CellPosition: {x: 1, y: 7}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &267381656
@@ -2431,13 +2435,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 1255387113}
   NamePlateBlack: {fileID: 185141048}
-  PieceType: 0
-  CellPosition: {x: 5, y: 6}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &503818658
@@ -2530,13 +2535,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 940231384}
   NamePlateBlack: {fileID: 1583688039}
-  PieceType: 0
-  CellPosition: {x: 0, y: 1}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &509266593
@@ -2629,13 +2635,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 625369208}
   NamePlateBlack: {fileID: 618319363}
-  PieceType: 2
-  CellPosition: {x: 5, y: 7}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &509870041
@@ -3349,13 +3356,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 1702684908}
   NamePlateBlack: {fileID: 2125196868}
-  PieceType: 0
-  CellPosition: {x: 3, y: 6}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &571068758
@@ -3609,13 +3617,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 834418417}
   NamePlateBlack: {fileID: 704253912}
-  PieceType: 2
-  CellPosition: {x: 2, y: 7}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &602291532
@@ -4436,13 +4445,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 877840664}
   NamePlateBlack: {fileID: 1041075505}
-  PieceType: 4
-  CellPosition: {x: 3, y: 0}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &642300339
@@ -4535,13 +4545,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 2124535217}
   NamePlateBlack: {fileID: 1234025472}
-  PieceType: 0
-  CellPosition: {x: 6, y: 1}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &645213410
@@ -4634,13 +4645,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 1952764713}
   NamePlateBlack: {fileID: 403382803}
-  PieceType: 0
-  CellPosition: {x: 6, y: 6}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &653507136
@@ -5055,13 +5067,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 2117985028}
   NamePlateBlack: {fileID: 1030157935}
-  PieceType: 5
-  CellPosition: {x: 4, y: 0}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &663317836
@@ -5154,13 +5167,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 2106419818}
   NamePlateBlack: {fileID: 1569763228}
-  PieceType: 3
-  CellPosition: {x: 7, y: 0}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &669040669
@@ -5946,13 +5960,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 521888298}
   NamePlateBlack: {fileID: 1054522828}
-  PieceType: 3
-  CellPosition: {x: 0, y: 7}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &801528260
@@ -6931,13 +6946,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 1439752829}
   NamePlateBlack: {fileID: 571068761}
-  PieceType: 0
-  CellPosition: {x: 7, y: 6}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1030157932
@@ -7352,13 +7368,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 685342821}
   NamePlateBlack: {fileID: 1518465023}
-  PieceType: 5
-  CellPosition: {x: 4, y: 7}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1054522825
@@ -7693,13 +7710,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 654415732}
   NamePlateBlack: {fileID: 653507139}
-  PieceType: 3
-  CellPosition: {x: 0, y: 0}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1196979138
@@ -7792,13 +7810,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 602291535}
   NamePlateBlack: {fileID: 1984807545}
-  PieceType: 4
-  CellPosition: {x: 3, y: 7}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1203603791
@@ -7891,13 +7910,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 998967553}
   NamePlateBlack: {fileID: 118483988}
-  PieceType: 0
-  CellPosition: {x: 2, y: 1}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1205110036
@@ -8061,6 +8081,67 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1205110036}
   m_CullTransparentMesh: 1
+--- !u!1 &1207195469
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1207195471}
+  - component: {fileID: 1207195470}
+  m_Layer: 0
+  m_Name: Debug
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1207195470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207195469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d3916e86d9fb7541a7215667f4c0db3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  Board: {fileID: 1483478551}
+  pos:
+    WhiteQueenCastle: 1
+    WhiteKingCastle: 1
+    BlackQueenCastle: 1
+    BlackKingCastle: 1
+    IsWhitesTurn: 1
+    EnPassantSquare: {x: -1, y: -1}
+    Size: 8
+  Data: []
+  PieceIndex: 0
+  Radius: 0
+  StartColor: {r: 0, g: 0, b: 0.8039216, a: 1}
+  Target: {r: 1, g: 0.4980392, b: 0.3137255, a: 1}
+  TargetIllegal: {r: 1, g: 0.9215687, b: 0.8039216, a: 1}
+  MoveCount: 
+  PieceType: 
+--- !u!4 &1207195471
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207195469}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.26764, y: 0.22996, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1208423712
 GameObject:
   m_ObjectHideFlags: 0
@@ -8151,13 +8232,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 1245611825}
   NamePlateBlack: {fileID: 1799792100}
-  PieceType: 0
-  CellPosition: {x: 2, y: 6}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1234025469
@@ -9438,15 +9520,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ed96f22a6af2924bb6ae69a11c49dd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridBuilder
+  PlayMoveButton: 0
+  SquareLookupUI: []
+  MoveTimer:
+    Clamp: 0
+    EndTime: 1
+    Time: 0
   MyGrid: {fileID: 1134544363}
   PieceMoveTime: 0.1
-  radius: 0.08
   _GridSize: 8
   GameBoard: {fileID: 932651634}
   text: {fileID: 305811770}
   SelectedPiece: {fileID: 0}
   Pieces: []
-  EnPassantSquare: {x: -1, y: -1}
   ChessPiecePrefab: {fileID: 5552310994720853995, guid: 2c04e4292ed204e448f01257f36e2715, type: 3}
   CellName: 
   CurrentChessPosition:
@@ -9454,73 +9540,9 @@ MonoBehaviour:
     WhiteKingCastle: 1
     BlackQueenCastle: 1
     BlackKingCastle: 1
-    SquareLookup:
-    - {fileID: 1151224484}
-    - {fileID: 503818662}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 2135243770}
-    - {fileID: 780873516}
-    - {fileID: 1946941617}
-    - {fileID: 1975071089}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 1877066975}
-    - {fileID: 239510012}
-    - {fileID: 119186974}
-    - {fileID: 1203603795}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 1208423716}
-    - {fileID: 597848524}
-    - {fileID: 635834745}
-    - {fileID: 1769479589}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 569170020}
-    - {fileID: 1196979142}
-    - {fileID: 658420685}
-    - {fileID: 2066916718}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 65610041}
-    - {fileID: 1049237704}
-    - {fileID: 1840152708}
-    - {fileID: 216216537}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 410826877}
-    - {fileID: 509266597}
-    - {fileID: 2105910190}
-    - {fileID: 642300343}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 645213414}
-    - {fileID: 1922482483}
-    - {fileID: 663317840}
-    - {fileID: 2146448877}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 1004721787}
-    - {fileID: 2124857828}
+    IsWhitesTurn: 1
+    EnPassantSquare: {x: -1, y: -1}
     Size: 8
-  SquareControlLookup: []
 --- !u!4 &1483478552
 Transform:
   m_ObjectHideFlags: 0
@@ -9726,6 +9748,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 704347139eca2294bb4e45e3fff471c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  Play: 0
+  EngineIsWhite: 1
+  Mode: 2
+  Engine1:
+    Activity: 0.5
+    PawnDistance: 10
+  Engine3:
+    Depth: 2
+    MyMoveTree:
+      Evaluated: 0
+      NodeEval: 0
+      Children: []
+      Position:
+        WhiteQueenCastle: 1
+        WhiteKingCastle: 1
+        BlackQueenCastle: 1
+        BlackKingCastle: 1
+        IsWhitesTurn: 1
+        EnPassantSquare: {x: -1, y: -1}
+        Size: 0
+      Move:
+        StartPositon: {x: 0, y: 0}
+        TargetPosition: {x: 0, y: 0}
+        IsLegal: 0
+        Type: 0
+        IsCapture: 0
+        IsWhite: 0
+    Activity: 0.025
+    PawnDistance: 0.25
+  Depth: -162
+  _Board: {fileID: 0}
+  MoveDelay:
+    Clamp: 1
+    EndTime: 1
+    Time: 0
+  IsWhitesTurn: 1
 --- !u!4 &1494451601
 Transform:
   m_ObjectHideFlags: 0
@@ -10636,13 +10694,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 766131231}
   NamePlateBlack: {fileID: 1851415621}
-  PieceType: 0
-  CellPosition: {x: 3, y: 1}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1799792097
@@ -11057,13 +11116,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 1870058893}
   NamePlateBlack: {fileID: 294273630}
-  PieceType: 2
-  CellPosition: {x: 5, y: 0}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1845563660
@@ -11961,13 +12021,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 1364737580}
   NamePlateBlack: {fileID: 267381659}
-  PieceType: 0
-  CellPosition: {x: 1, y: 6}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1878727694
@@ -12221,13 +12282,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 2049450488}
   NamePlateBlack: {fileID: 509870044}
-  PieceType: 1
-  CellPosition: {x: 6, y: 7}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1944805841
@@ -12417,13 +12479,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 1205110039}
   NamePlateBlack: {fileID: 308441656}
-  PieceType: 1
-  CellPosition: {x: 1, y: 0}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1952764710
@@ -12677,13 +12740,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 378931132}
   NamePlateBlack: {fileID: 1845563663}
-  PieceType: 0
-  CellPosition: {x: 1, y: 1}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &1984807542
@@ -13420,13 +13484,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 2064114237}
   NamePlateBlack: {fileID: 1871025886}
-  PieceType: 0
-  CellPosition: {x: 4, y: 1}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &2082440541
@@ -13680,13 +13745,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 1808610025}
   NamePlateBlack: {fileID: 872005482}
-  PieceType: 1
-  CellPosition: {x: 6, y: 0}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &2106419815
@@ -14305,13 +14371,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 368640612}
   NamePlateBlack: {fileID: 200532729}
-  PieceType: 3
-  CellPosition: {x: 7, y: 7}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!224 &2124857829
@@ -14624,13 +14691,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 0
   NamePlateWhite: {fileID: 1870457161}
   NamePlateBlack: {fileID: 524247573}
-  PieceType: 0
-  CellPosition: {x: 0, y: 6}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1 &2146448873
@@ -14723,13 +14791,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c23d117f496797746a2a1baf5b34d183, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
-  HasMoved: 0
-  IsSelected: 0
-  IsWhite: 1
   NamePlateWhite: {fileID: 1415682574}
   NamePlateBlack: {fileID: 1878727697}
-  PieceType: 0
-  CellPosition: {x: 7, y: 1}
+  IsSelected: 0
+  Data:
+    PieceType: 0
+    CellPosition: {x: 0, y: 0}
+    HasMoved: 0
+    IsWhite: 0
   Moves: []
   MoveColor: {r: 0, g: 0.934, b: 0, a: 0.70980394}
 --- !u!1660057539 &9223372036854775807
@@ -14744,3 +14813,4 @@ SceneRoots:
   - {fileID: 1393529183}
   - {fileID: 672194126}
   - {fileID: 801528262}
+  - {fileID: 1207195471}

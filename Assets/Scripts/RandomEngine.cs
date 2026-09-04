@@ -1,11 +1,13 @@
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using static ChessBoard;
 using static ChessPiece;
+using static UnityEditor.Rendering.CameraUI;
 
 public class RandomEngine : ChessEngine
 {
-    public override ChessMove GetMove(ChessPosition position)
+    public override Task<ChessMove> GetMove(ChessPosition position)
     {
         List<ChessMove> moves = new List<ChessMove>();
 
@@ -20,8 +22,8 @@ public class RandomEngine : ChessEngine
         }
 
         ChessMove move = moves[UnityEngine.Random.Range(0, moves.Count)];
-        
-        return move;
+
+        return Task.FromResult(move);
 
 
     }

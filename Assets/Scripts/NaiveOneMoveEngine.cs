@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 using static ChessBoard;
 using static ChessPiece;
+using System.Threading.Tasks;
+using System.Threading;
 
 [System.Serializable]
 public class NaiveOneMoveEngine : ChessEngine
@@ -106,7 +108,7 @@ public class NaiveOneMoveEngine : ChessEngine
 
     }
 
-    public override ChessMove GetMove(ChessPosition position)
+    public override async Task<ChessMove> GetMove(ChessPosition position)
     {
         List<ChessMove> moves = new List<ChessMove>();
 
@@ -128,10 +130,7 @@ public class NaiveOneMoveEngine : ChessEngine
             ChessPiece.PlayMoveAtPosition(potential, moves[i]);
 
             float potentialEval = Eval(potential);
-          //  Debug.Log(position.IsWhitesTurn);
-           // Debug.Log("Move Eval" + potentialEval);
-           // Debug.Log(i);
-
+    
             if (i == 0)
             {
                 BestEval = potentialEval;

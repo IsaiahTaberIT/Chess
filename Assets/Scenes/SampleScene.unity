@@ -9752,8 +9752,28 @@ MonoBehaviour:
   EngineIsWhite: 1
   Mode: 2
   Engine1:
-    Activity: 0.5
-    PawnDistance: 10
+    Depth: 0
+    MyMoveTree:
+      Evaluated: 0
+      NodeEval: 0
+      Children: []
+      Position:
+        WhiteQueenCastle: 1
+        WhiteKingCastle: 1
+        BlackQueenCastle: 1
+        BlackKingCastle: 1
+        IsWhitesTurn: 1
+        EnPassantSquare: {x: -1, y: -1}
+        Size: 0
+      Move:
+        StartPositon: {x: 0, y: 0}
+        TargetPosition: {x: 0, y: 0}
+        IsLegal: 0
+        Type: 0
+        IsCapture: 0
+        IsWhite: 0
+    Activity: 0.1
+    PawnDistance: 1
   Engine3:
     Depth: 2
     MyMoveTree:

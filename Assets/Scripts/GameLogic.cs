@@ -1,15 +1,18 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using static ChessBoard;
 using static ChessPiece;
+using Unity.VisualScripting;
 public class GameLogic : MonoBehaviour
 {
-
+    private ChessMove EngineMove;
+    public bool _isProcessing = false;
 
     public bool Play = false;
     public bool EngineIsWhite = true;
     public GameMode Mode;
-    public NaiveOneMoveEngine Engine1 = new NaiveOneMoveEngine();
+    public SimpleTreeEngine Engine1 = new SimpleTreeEngine();
     public RandomEngine Engine2 = new RandomEngine();
     public SimpleTreeEngine Engine3 = new SimpleTreeEngine();
     public int Depth = 2;
@@ -39,60 +42,103 @@ public class GameLogic : MonoBehaviour
         {
             if ((EngineIsWhite == IsWhitesTurn))
             {
-                ChessMove engineMove = Engine3.GetMove(Board.CurrentChessPosition);
+               
+                //ChessMove engineMove = Engine3.GetMove(Board.CurrentChessPosition);
 
-                if (engineMove != null )
+                if (EngineMove != null )
                 {
-                    Debug.Log("Before: " + Engine3.Eval(Board.CurrentChessPosition));
-                    Board.AttemptMove(engineMove);
-                   Debug.Log("After: " + Engine3.Eval(Board.CurrentChessPosition));
+                  // Debug.Log("Before: " + Engine3.Eval(Board.CurrentChessPosition));
+                   Board.AttemptMove(EngineMove);
+                  // Debug.Log("After: " + Engine3.Eval(Board.CurrentChessPosition));
+                    EngineMove = null;
                 }
-                else
+                else if(!_isProcessing)
                 {
-                    
+                    _ = TriggerAsyncOperation(Board.CurrentChessPosition);        
+                    // Debug.Log((engineMove == null)+ "tree");
                 }
+
                 //   IsWhiteTurn = !IsWhiteTurn;
             }
 
            
         }
 
+
+      
+
+
+
         MoveDelay.Step();
+
         if(Mode == GameMode.EngineSelfPlay && MoveDelay.IsFinished )
         {
-            ChessMove engineMove = null;
-                
-            if (IsWhitesTurn)
+
+            if (IsWhitesTurn != Board.CurrentChessPosition.IsWhitesTurn)
             {
-                engineMove = Engine3.GetMove(Board.CurrentChessPosition);
-               // Debug.Log((engineMove == null)+ "tree");
+                Debug.Log("REeeeee");
             }
-            else
+
+            if (!_isProcessing)
             {
+                // Start the async operation without blocking the Update loop
+               
 
-                engineMove = Engine1.GetMove(Board.CurrentChessPosition);
-               // Debug.Log((engineMove == null) + "Naive");
+
+                if (IsWhitesTurn)
+                {
+                    _ = TriggerAsyncOperation(Board.CurrentChessPosition);                   // Debug.Log((engineMove == null)+ "tree");
+                }
+                else
+                {
+
+                    _ = TriggerAsyncOperation(Board.CurrentChessPosition);                 // Debug.Log((engineMove == null) + "Naive");
+
+                }
 
 
             }
+
+
+
+          
 
             MoveDelay.Reset();
 
-            if (engineMove != null)
+            if (EngineMove != null)
             {
                //Debug.Log("Before: " + Engine3.MyMoveTree.NodeEval);
-                Board.AttemptMove(engineMove);
-               Debug.Log("After: " + Engine3.MyMoveTree.NodeEval);
+                Board.AttemptMove(EngineMove);
+                Debug.Log("After: " + Engine3.MyMoveTree.NodeEval);
+                EngineMove = null;
             }
             else
             {
 
             }
         }
-            
+
+
+
+
 
     }
 
+
+
+    private async Task TriggerAsyncOperation(ChessPosition p)
+    {
+        _isProcessing = true;
+        Debug.Log("Triggered");
+        // Fetch your value asynchronously
+        EngineMove = await Engine1.GetMove(p); ;
+
+        // The value is ready! Use it right here on Unity's main thread
+
+        Debug.Log("Finished");
+
+        _isProcessing = false;
+    }
 
 
 
@@ -126,7 +172,7 @@ public class GameLogic : MonoBehaviour
 
     public void GetEngineEval()
     {
-        Debug.Log(Engine3.MyMoveTree.NodeEval);
+        Debug.Log(Engine1.MyMoveTree.NodeEval);
 
         Debug.Log(Engine3.Eval(Board.CurrentChessPosition));
     }

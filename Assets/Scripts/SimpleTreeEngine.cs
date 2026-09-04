@@ -3,10 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using static ChessBoard;
 using static ChessPiece;
+using System.Threading;
+using System.Threading.Tasks;
+
 [System.Serializable]
 public class SimpleTreeEngine : ChessEngine
 {
     public int Depth;
+    [HideInInspector]
     public MoveTree MyMoveTree = new MoveTree();
 
     [Header("Weights")]
@@ -22,7 +26,11 @@ public class SimpleTreeEngine : ChessEngine
         List<ChessMove> blackmoves = new List<ChessMove>();
         List<ChessMove> whitemoves = new List<ChessMove>();
 
+
         position.GetAllLegalMovesBoth(ref whitemoves, ref blackmoves);
+
+
+
 
         for (int i = 0; i < position.SquareLookup.Length; i++)
         {
@@ -108,15 +116,26 @@ public class SimpleTreeEngine : ChessEngine
 
 
 
-    public override ChessMove GetMove(ChessPosition position)
+    public override async Task<ChessMove> GetMove(ChessPosition position)
     {
         MyMoveTree = new MoveTree();
 
-        MyMoveTree.Generate(position, position.IsWhitesTurn, Depth);
 
-        MyMoveTree.EvalTree(Eval);
+        await Task.Run(() =>
+        {
+            // 2. Call your top-level complicated function here
+            MyMoveTree.Generate(position, position.IsWhitesTurn, Depth);
+        });
 
 
+        await Task.Run(() =>
+        {
+            // 2. Call your top-level complicated function here
+            MyMoveTree.EvalTree(Eval);
+        });
+
+
+    
         Func<float, float, bool> Compare = (Best, Potential) => (position.IsWhitesTurn) ? Best <= Potential : Best >= Potential;
 
         float best = (position.IsWhitesTurn) ? float.MinValue : float.MaxValue;

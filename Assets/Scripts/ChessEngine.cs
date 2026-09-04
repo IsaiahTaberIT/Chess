@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
-
+using System.Threading;
+using System.Threading.Tasks;
 using static ChessBoard;
 using static ChessPiece;
 
@@ -24,7 +25,11 @@ public class ChessEngine
 
         public void Generate(ChessPosition position, bool isWhitesTurn, int Depth)
         {
-            this.Position = position;
+
+            if (Position == null)
+            {
+                this.Position = position;
+            }
 
             List<ChessMove> moves = new List<ChessMove>();
 
@@ -34,6 +39,8 @@ public class ChessEngine
             {
                 ChessPosition potential = position.Clone();
                 ChessPiece.PlayMoveAtPosition(potential, moves[i]);
+
+                potential.IsWhitesTurn = !isWhitesTurn;
 
                 Children.Add(new() {Position = potential, Move = moves[i]});
 
@@ -54,7 +61,7 @@ public class ChessEngine
             }
             else
             {
-                NodeEval = MiniMax(!Position.IsWhitesTurn, EvalFunction);
+                NodeEval = MiniMax(Position.IsWhitesTurn, EvalFunction);
                 Evaluated = true;
             }
 
@@ -104,7 +111,7 @@ public class ChessEngine
         return 0;
     }
 
-    public virtual ChessMove GetMove(ChessPosition position)
+    public virtual Task<ChessMove> GetMove(ChessPosition position)
     {
         return null;
     }
